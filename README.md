@@ -59,10 +59,6 @@ Petalume/
 - 也可以直接用 Visual Studio 打开仓库内已生成的 `Petalume.sln` 构建。
 - spdlog 以 git submodule 形式引入，克隆仓库时请使用 `git clone --recursive`，或执行 `git submodule update --init`。
 
-## 相关项目
-
-- [MyOpenGLGameEngine](https://github.com/MomokaChen/MyOpenGLGameEngine) —— 此前的引擎练习项目，为 Petalume 提供了架构与工程经验。
-
 ## 许可证
 
 [GPL-3.0](LICENSE)

@@ -1,3 +1,6 @@
 [submodule "Petalume/vendor/spdlog"]
 	path = Petalume/vendor/spdlog
 	url = https://github.com/gabime/spdlog
+[submodule "Petalume/vendor/GLFW"]
+	path = Petalume/vendor/GLFW
+	url = https://github.com/TheCherno/glfw

@@ -11,12 +11,12 @@ workspace "Petalume"
 outputdir = "%{cfg.buildcfg}-%{cfg.system}-%{cfg.architecture}"
 
 -- Include directories relative to root folder (solution directory)
--- IncludeDir = {}
--- IncludeDir["GLFW"] = "Petalume/vendor/GLFW/include"
+IncludeDir = {}
+IncludeDir["GLFW"] = "Petalume/vendor/GLFW/include"
 -- IncludeDir["Glad"] = "Petalume/vendor/Glad/include"
 -- IncludeDir["ImGui"] = "Petalume/vendor/imgui"
 
--- include "Petalume/vendor/GLFW"
+include "Petalume/vendor/GLFW"
 -- include "Petalume/vendor/Glad"
 -- include "Petalume/vendor/imgui"
 
@@ -41,17 +41,17 @@ project "Petalume"
     {
         "%{prj.name}/src",
         "%{prj.name}/vendor/spdlog/include",
-        -- "%{IncludeDir.GLFW}",
+        "%{IncludeDir.GLFW}",
         -- "%{IncludeDir.Glad}",
         -- "%{IncludeDir.ImGui}"
     }
 
-    -- links{
-    --     "GLFW",
+    links{
+        "GLFW",
     --     "Glad",
     --     "ImGui",
-    --     "opengl32.lib"
-    -- }
+        "opengl32.lib"
+    }
 
     filter "system:windows"
         cppdialect "C++17"
@@ -75,17 +75,17 @@ project "Petalume"
 
     filter "configurations:Debug"
         defines "PL_DEBUG"
-        -- buildoptions "/MDd"
+        buildoptions "/MDd"
         symbols "On"
 
     filter "configurations:Release"
         defines "PL_RELEASE"
-        -- buildoptions "/MD"
+        buildoptions "/MD"
         optimize "On"
 
     filter "configurations:Dist"
         defines "PL_DIST"
-        -- buildoptions "/MD"
+        buildoptions "/MD"
         optimize "On"
 
 project "Sandbox"
@@ -126,17 +126,17 @@ project "Sandbox"
 
     filter "configurations:Debug"
         defines "PL_DEBUG"
-        -- buildoptions "/MDd"
+        buildoptions "/MDd"
         symbols "On"
 
     filter "configurations:Release"
         defines "PL_RELEASE"
-        -- buildoptions "/MD"
+        buildoptions "/MD"
         optimize "On"
 
     filter "configurations:Dist"
         defines "PL_DIST"
-        -- buildoptions "/MD"
+        buildoptions "/MD"
         optimize "On"
 
     
