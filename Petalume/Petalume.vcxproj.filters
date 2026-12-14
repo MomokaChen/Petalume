@@ -47,6 +47,8 @@
       <Filter>Platform\Windows</Filter>
     </ClInclude>
     <ClInclude Include="src\plpch.h" />
+    <ClInclude Include="src\Petalume\Layer.h" />
+    <ClInclude Include="src\Petalume\LayerStack.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="src\Petalume\Application.cpp">
@@ -59,5 +61,7 @@
       <Filter>Platform\Windows</Filter>
     </ClCompile>
     <ClCompile Include="src\plpch.cpp" />
+    <ClCompile Include="src\Petalume\Layer.cpp" />
+    <ClCompile Include="src\Petalume\LayerStack.cpp" />
   </ItemGroup>
 </Project>

@@ -172,6 +172,8 @@ IF EXIST ..\bin\Dist-windows-x86_64\Petalume\Petalume.dll\ (xcopy /Q /E /Y /I ..
     <ClInclude Include="src\Petalume\Events\Event.h" />
     <ClInclude Include="src\Petalume\Events\KeyEvent.h" />
     <ClInclude Include="src\Petalume\Events\MouseEvent.h" />
+    <ClInclude Include="src\Petalume\Layer.h" />
+    <ClInclude Include="src\Petalume\LayerStack.h" />
     <ClInclude Include="src\Petalume\Log.h" />
     <ClInclude Include="src\Petalume\Window.h" />
     <ClInclude Include="src\Platform\Windows\WindowsWindow.h" />
@@ -179,6 +181,8 @@ IF EXIST ..\bin\Dist-windows-x86_64\Petalume\Petalume.dll\ (xcopy /Q /E /Y /I ..
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="src\Petalume\Application.cpp" />
+    <ClCompile Include="src\Petalume\Layer.cpp" />
+    <ClCompile Include="src\Petalume\LayerStack.cpp" />
     <ClCompile Include="src\Petalume\Log.cpp" />
     <ClCompile Include="src\Platform\Windows\WindowsWindow.cpp" />
     <ClCompile Include="src\plpch.cpp">
