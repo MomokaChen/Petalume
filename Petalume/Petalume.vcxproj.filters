@@ -37,6 +37,12 @@
     <ClInclude Include="src\Petalume\Events\MouseEvent.h">
       <Filter>Petalume\Events</Filter>
     </ClInclude>
+    <ClInclude Include="src\Petalume\Layer.h">
+      <Filter>Petalume</Filter>
+    </ClInclude>
+    <ClInclude Include="src\Petalume\LayerStack.h">
+      <Filter>Petalume</Filter>
+    </ClInclude>
     <ClInclude Include="src\Petalume\Log.h">
       <Filter>Petalume</Filter>
     </ClInclude>
@@ -47,11 +53,15 @@
       <Filter>Platform\Windows</Filter>
     </ClInclude>
     <ClInclude Include="src\plpch.h" />
-    <ClInclude Include="src\Petalume\Layer.h" />
-    <ClInclude Include="src\Petalume\LayerStack.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="src\Petalume\Application.cpp">
+      <Filter>Petalume</Filter>
+    </ClCompile>
+    <ClCompile Include="src\Petalume\Layer.cpp">
+      <Filter>Petalume</Filter>
+    </ClCompile>
+    <ClCompile Include="src\Petalume\LayerStack.cpp">
       <Filter>Petalume</Filter>
     </ClCompile>
     <ClCompile Include="src\Petalume\Log.cpp">
@@ -61,7 +71,5 @@
       <Filter>Platform\Windows</Filter>
     </ClCompile>
     <ClCompile Include="src\plpch.cpp" />
-    <ClCompile Include="src\Petalume\Layer.cpp" />
-    <ClCompile Include="src\Petalume\LayerStack.cpp" />
   </ItemGroup>
 </Project>

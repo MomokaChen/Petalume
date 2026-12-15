@@ -13,11 +13,11 @@ outputdir = "%{cfg.buildcfg}-%{cfg.system}-%{cfg.architecture}"
 -- Include directories relative to root folder (solution directory)
 IncludeDir = {}
 IncludeDir["GLFW"] = "Petalume/vendor/GLFW/include"
--- IncludeDir["Glad"] = "Petalume/vendor/Glad/include"
+IncludeDir["Glad"] = "Petalume/vendor/Glad/include"
 -- IncludeDir["ImGui"] = "Petalume/vendor/imgui"
 
 include "Petalume/vendor/GLFW"
--- include "Petalume/vendor/Glad"
+include "Petalume/vendor/Glad"
 -- include "Petalume/vendor/imgui"
 
 project "Petalume"
@@ -42,13 +42,13 @@ project "Petalume"
         "%{prj.name}/src",
         "%{prj.name}/vendor/spdlog/include",
         "%{IncludeDir.GLFW}",
-        -- "%{IncludeDir.Glad}",
+        "%{IncludeDir.Glad}",
         -- "%{IncludeDir.ImGui}"
     }
 
     links{
         "GLFW",
-    --     "Glad",
+        "Glad",
     --     "ImGui",
         "opengl32.lib"
     }
@@ -63,7 +63,7 @@ project "Petalume"
         {
             "PL_PLATFORM_WINDOWS",
             "PL_BUILD_DLL",
-            -- "GLFW_INCLUDE_NONE"
+            "GLFW_INCLUDE_NONE"
         }
 
         postbuildcommands

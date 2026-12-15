@@ -3,7 +3,7 @@
 
 #include "Petalume/Log.h"
 
-#include <GLFW/glfw3.h>
+#include <glad/glad.h>
 
 namespace Petalume {
 
@@ -13,6 +13,7 @@ namespace Petalume {
 	{
 		m_Window = std::unique_ptr<Window>(Window::Create());
 		m_Window->SetEventCallback(BIND_EVENT_FN(OnEvent));
+
 	}
 
 	Application::~Application()
