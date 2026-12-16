@@ -14,11 +14,11 @@ outputdir = "%{cfg.buildcfg}-%{cfg.system}-%{cfg.architecture}"
 IncludeDir = {}
 IncludeDir["GLFW"] = "Petalume/vendor/GLFW/include"
 IncludeDir["Glad"] = "Petalume/vendor/Glad/include"
--- IncludeDir["ImGui"] = "Petalume/vendor/imgui"
+IncludeDir["ImGui"] = "Petalume/vendor/imgui"
 
 include "Petalume/vendor/GLFW"
 include "Petalume/vendor/Glad"
--- include "Petalume/vendor/imgui"
+include "Petalume/vendor/imgui"
 
 project "Petalume"
     location "Petalume"
@@ -43,13 +43,14 @@ project "Petalume"
         "%{prj.name}/vendor/spdlog/include",
         "%{IncludeDir.GLFW}",
         "%{IncludeDir.Glad}",
-        -- "%{IncludeDir.ImGui}"
+        "%{IncludeDir.ImGui}",
+        "%{IncludeDir.ImGui}/backends"
     }
 
     links{
         "GLFW",
         "Glad",
-    --     "ImGui",
+        "ImGui",
         "opengl32.lib"
     }
 

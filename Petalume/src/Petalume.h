@@ -6,6 +6,8 @@
 #include "Petalume/Layer.h"
 #include "Petalume/Log.h"
 
+#include "Petalume/ImGui/ImGuiLayer.h"
+
 // ---Entry Point---------------------
 #include "Petalume/EntryPoint.h"
 // -----------------------------------
