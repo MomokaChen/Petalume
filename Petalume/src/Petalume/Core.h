@@ -10,6 +10,10 @@
 	#error Petalume only supports Windows!
 #endif
 
+#ifdef HZ_DEBUG
+	#define HZ_ENABLE_ASSERTS
+#endif
+
 #ifdef PL_ENABLE_ASSERTS
 	#define PL_ASSERT(x, ...) { if(!(x)) { PL_ERROR("Assertion Failed: {0}", __VA_ARGS__); __debugbreak(); } }
 	#define PL_CORE_ASSERT(x, ...) { if(!(x)) { PL_CORE_ERROR("Assertion Failed: {0}", __VA_ARGS__); __debugbreak(); } }
