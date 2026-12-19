@@ -16,6 +16,7 @@ IncludeDir = {}
 IncludeDir["GLFW"] = "Petalume/vendor/GLFW/include"
 IncludeDir["Glad"] = "Petalume/vendor/Glad/include"
 IncludeDir["ImGui"] = "Petalume/vendor/imgui"
+IncludeDir["glm"] = "Petalume/vendor/glm"
 
 include "Petalume/vendor/GLFW"
 include "Petalume/vendor/Glad"
@@ -36,7 +37,9 @@ project "Petalume"
     files
     {
         "%{prj.name}/src/**.h",
-        "%{prj.name}/src/**.cpp"
+        "%{prj.name}/src/**.cpp",
+		"%{prj.name}/vendor/glm/glm/**.hpp",
+		"%{prj.name}/vendor/glm/glm/**.inl"
     }
 
     includedirs
@@ -46,7 +49,8 @@ project "Petalume"
         "%{IncludeDir.GLFW}",
         "%{IncludeDir.Glad}",
         "%{IncludeDir.ImGui}",
-        "%{IncludeDir.ImGui}/backends"
+        "%{IncludeDir.ImGui}/backends",
+        "%{IncludeDir.glm}"
     }
 
     links{
@@ -108,7 +112,8 @@ project "Sandbox"
     includedirs
     {
         "Petalume/vendor/spdlog/include",
-        "Petalume/src"
+        "Petalume/src",
+        "%{IncludeDir.glm}"
     }
 
     links

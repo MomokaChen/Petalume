@@ -11,12 +11,19 @@ public:
 
 	void OnUpdate() override
 	{
-		PL_INFO("ExampleLayer::Update");
+		if (Petalume::Input::IsKeyPressed(PL_KEY_TAB))
+			PL_TRACE("Tab key is pressed (poll)!");
 	}
 
 	void OnEvent(Petalume::Event& event) override
 	{
-		PL_TRACE("{0}", event.ToString());
+		if (event.GetEventType() == Petalume::EventType::KeyPressed)
+		{
+			Petalume::KeyPressedEvent& e = (Petalume::KeyPressedEvent&)event;
+			if (e.GetKeyCode() == PL_KEY_TAB)
+				PL_TRACE("Tab key is pressed (event)!");
+			PL_TRACE("{0}", (char)e.GetKeyCode());
+		}
 	}
 
 };
