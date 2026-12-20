@@ -7,6 +7,8 @@
 #include "Petalume/Events/Event.h"
 #include "Petalume/Events/ApplicationEvent.h"
 
+#include "Petalume/ImGui/ImGuiLayer.h"
+
 namespace Petalume {
 
 	class PETALUME_API Application
@@ -28,6 +30,7 @@ namespace Petalume {
 	private:
 		bool OnWindowClose(WindowCloseEvent& e);
 		std::unique_ptr<Window> m_Window;
+		ImGuiLayer* m_ImGuiLayer;
 		bool m_Running = true;
 		LayerStack m_LayerStack;
 

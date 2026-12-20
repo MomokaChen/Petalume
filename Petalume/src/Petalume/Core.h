@@ -10,8 +10,8 @@
 	#error Petalume only supports Windows!
 #endif
 
-#ifdef HZ_DEBUG
-	#define HZ_ENABLE_ASSERTS
+#ifdef PL_DEBUG
+	#define PL_ENABLE_ASSERTS
 #endif
 
 #ifdef PL_ENABLE_ASSERTS

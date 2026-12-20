@@ -1,5 +1,7 @@
 #include <Petalume.h>
 
+#include "imgui/imgui.h"
+
 
 class ExampleLayer : public Petalume::Layer
 {
@@ -13,6 +15,13 @@ public:
 	{
 		if (Petalume::Input::IsKeyPressed(PL_KEY_TAB))
 			PL_TRACE("Tab key is pressed (poll)!");
+	}
+
+	virtual void OnImGuiRender() override
+	{
+		ImGui::Begin("Test");
+		ImGui::Text("Hello World");
+		ImGui::End();
 	}
 
 	void OnEvent(Petalume::Event& event) override
@@ -34,7 +43,6 @@ public:
 	Sandbox()
 	{
 		PushLayer(new ExampleLayer());
-		PushOverlay(new Petalume::ImGuiLayer());
 	}
 
 	~Sandbox()

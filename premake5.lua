@@ -113,6 +113,7 @@ project "Sandbox"
     {
         "Petalume/vendor/spdlog/include",
         "Petalume/src",
+        "Petalume/vendor",
         "%{IncludeDir.glm}"
     }
 

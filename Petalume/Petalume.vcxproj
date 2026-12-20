@@ -79,7 +79,7 @@
       <PrecompiledHeader>Use</PrecompiledHeader>
       <PrecompiledHeaderFile>plpch.h</PrecompiledHeaderFile>
       <WarningLevel>Level3</WarningLevel>
-      <PreprocessorDefinitions>PL_PLATFORM_WINDOWS;PL_BUILD_DLL;GLFW_INCLUDE_NONE;PL_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PreprocessorDefinitions>PL_PLATFORM_WINDOWS;PL_BUILD_DLL;GLFW_INCLUDE_NONE;IMGUI_API=__declspec(dllexport);PL_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <AdditionalIncludeDirectories>src;vendor\spdlog\include;vendor\GLFW\include;vendor\Glad\include;vendor\imgui;vendor\imgui\backends;vendor\glm;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <DebugInformationFormat>EditAndContinue</DebugInformationFormat>
       <Optimization>Disabled</Optimization>
@@ -106,7 +106,7 @@ IF EXIST ..\bin\Debug-windows-x86_64\Petalume\Petalume.dll\ (xcopy /Q /E /Y /I .
       <PrecompiledHeader>Use</PrecompiledHeader>
       <PrecompiledHeaderFile>plpch.h</PrecompiledHeaderFile>
       <WarningLevel>Level3</WarningLevel>
-      <PreprocessorDefinitions>PL_PLATFORM_WINDOWS;PL_BUILD_DLL;GLFW_INCLUDE_NONE;PL_RELEASE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PreprocessorDefinitions>PL_PLATFORM_WINDOWS;PL_BUILD_DLL;GLFW_INCLUDE_NONE;IMGUI_API=__declspec(dllexport);PL_RELEASE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <AdditionalIncludeDirectories>src;vendor\spdlog\include;vendor\GLFW\include;vendor\Glad\include;vendor\imgui;vendor\imgui\backends;vendor\glm;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <Optimization>Full</Optimization>
       <FunctionLevelLinking>true</FunctionLevelLinking>
@@ -137,7 +137,7 @@ IF EXIST ..\bin\Release-windows-x86_64\Petalume\Petalume.dll\ (xcopy /Q /E /Y /I
       <PrecompiledHeader>Use</PrecompiledHeader>
       <PrecompiledHeaderFile>plpch.h</PrecompiledHeaderFile>
       <WarningLevel>Level3</WarningLevel>
-      <PreprocessorDefinitions>PL_PLATFORM_WINDOWS;PL_BUILD_DLL;GLFW_INCLUDE_NONE;PL_DIST;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PreprocessorDefinitions>PL_PLATFORM_WINDOWS;PL_BUILD_DLL;GLFW_INCLUDE_NONE;IMGUI_API=__declspec(dllexport);PL_DIST;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <AdditionalIncludeDirectories>src;vendor\spdlog\include;vendor\GLFW\include;vendor\Glad\include;vendor\imgui;vendor\imgui\backends;vendor\glm;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <Optimization>Full</Optimization>
       <FunctionLevelLinking>true</FunctionLevelLinking>
@@ -180,7 +180,6 @@ IF EXIST ..\bin\Dist-windows-x86_64\Petalume\Petalume.dll\ (xcopy /Q /E /Y /I ..
     <ClInclude Include="src\Petalume\Log.h" />
     <ClInclude Include="src\Petalume\MouseButtonCodes.h" />
     <ClInclude Include="src\Petalume\Window.h" />
-    <ClInclude Include="src\Platform\OpenGL\ImGuiOpenGLRenderer.h" />
     <ClInclude Include="src\Platform\Windows\WindowsInput.h" />
     <ClInclude Include="src\Platform\Windows\WindowsWindow.h" />
     <ClInclude Include="src\plpch.h" />
@@ -606,11 +605,11 @@ IF EXIST ..\bin\Dist-windows-x86_64\Petalume\Petalume.dll\ (xcopy /Q /E /Y /I ..
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="src\Petalume\Application.cpp" />
+    <ClCompile Include="src\Petalume\ImGui\ImGuiBuild.cpp" />
     <ClCompile Include="src\Petalume\ImGui\ImGuiLayer.cpp" />
     <ClCompile Include="src\Petalume\Layer.cpp" />
     <ClCompile Include="src\Petalume\LayerStack.cpp" />
     <ClCompile Include="src\Petalume\Log.cpp" />
-    <ClCompile Include="src\Platform\OpenGL\ImGuiOpenGLRenderer.cpp" />
     <ClCompile Include="src\Platform\Windows\WindowsInput.cpp" />
     <ClCompile Include="src\Platform\Windows\WindowsWindow.cpp" />
     <ClCompile Include="src\plpch.cpp">
