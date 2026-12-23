@@ -6,9 +6,9 @@ A lightweight C++ game engine built from scratch for learning engine architectur
 
 ## 简介
 
-Petalume 由引擎 DLL（`Petalume`）和示例客户端（`Sandbox`）组成。目前已搭建出完整的应用骨架——应用与图层、事件系统、GLFW 窗口与输入、日志，以及基于 OpenGL 3 的 ImGui 调试界面。仅支持 Windows，非商业用途。
+Petalume 由引擎静态库（`Petalume`）和示例客户端（`Sandbox`）组成。目前已搭建出完整的应用骨架——应用与图层、事件系统、GLFW 窗口与输入、日志，以及基于 OpenGL 3 的 ImGui 调试界面。仅支持 Windows，非商业用途。
 
-Petalume consists of an engine DLL (`Petalume`) and a sandbox client (`Sandbox`). The core application skeleton is in place: application and layers, events, GLFW windowing and input, logging, and an ImGui debug UI on top of an OpenGL 3 context. Windows only; personal learning project.
+Petalume consists of an engine static library (`Petalume`) and a sandbox client (`Sandbox`). The core application skeleton is in place: application and layers, events, GLFW windowing and input, logging, and an ImGui debug UI on top of an OpenGL 3 context. Windows only; personal learning project.
 
 ## 已实现功能
 
@@ -53,7 +53,7 @@ Petalume consists of an engine DLL (`Petalume`) and a sandbox client (`Sandbox`)
 
 ```
 Petalume/
-├── Petalume/                 # 引擎核心库（SharedLib / DLL）
+├── Petalume/                 # 引擎核心库（StaticLib）
 │   ├── src/
 │   │   ├── plpch.h / plpch.cpp     # 预编译头
 │   │   ├── Petalume.h              # 引擎统一入口头文件
@@ -98,7 +98,7 @@ Petalume/
 
 - 环境：Windows、Visual Studio 2022、自带 Premake5（`vendor/bin/premake/premake5.exe`）
 - 生成工程：运行 `GenerateProject.bat`，或直接用 Visual Studio 打开已生成的 `Petalume.sln`
-- 配置：Debug / Release / Dist（x64）；引擎构建为 DLL 后自动拷贝到 Sandbox 输出目录
+- 配置：Debug / Release / Dist（x64）；引擎编译为静态库，与 GLFW、Glad、ImGui 一起链接进 Sandbox
 - 依赖管理：spdlog、GLFW、ImGui、glm 为 git submodule，克隆时使用 `git clone --recursive`，或执行 `git submodule update --init --recursive`
 
 ## 许可证
