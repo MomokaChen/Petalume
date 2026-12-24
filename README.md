@@ -100,7 +100,8 @@ Petalume/
 │   └── src/SandboxApp.cpp    # ExampleLayer：输入轮询 / 事件与 ImGui 窗口示例
 ├── premake5.lua              # Premake5 构建配置
 ├── GenerateProject.bat       # 生成 VS2022 工程脚本
-├── LICENSE                   # GPL-3.0
+├── LICENSE                   # Apache-2.0
+├── NOTICE                    # 版权声明
 └── README.md
 ```
 
@@ -113,4 +114,6 @@ Petalume/
 
 ## 许可证
 
-[GPL-3.0](LICENSE)
+[Apache-2.0](LICENSE)
+
+Copyright 2026 MomokaChen
