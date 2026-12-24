@@ -6,9 +6,9 @@ A lightweight C++ game engine built from scratch for learning engine architectur
 
 ## 简介
 
-Petalume 由引擎静态库（`Petalume`）和示例客户端（`Sandbox`）组成。目前已搭建出完整的应用骨架——应用与图层、事件系统、GLFW 窗口与输入、日志，以及基于 OpenGL 3 的 ImGui 调试界面。仅支持 Windows，非商业用途。
+Petalume 由引擎静态库（`Petalume`）和示例客户端（`Sandbox`）组成。目前已搭建出完整的应用骨架——应用与图层、事件系统、GLFW 窗口与输入、日志、OpenGL 渲染上下文，以及基于 OpenGL 3 的 ImGui 调试界面。仅支持 Windows，非商业用途。
 
-Petalume consists of an engine static library (`Petalume`) and a sandbox client (`Sandbox`). The core application skeleton is in place: application and layers, events, GLFW windowing and input, logging, and an ImGui debug UI on top of an OpenGL 3 context. Windows only; personal learning project.
+Petalume consists of an engine static library (`Petalume`) and a sandbox client (`Sandbox`). The core application skeleton is in place: application and layers, events, GLFW windowing and input, logging, an OpenGL rendering context, and an ImGui debug UI on top of an OpenGL 3 context. Windows only; personal learning project.
 
 ## 已实现功能
 
@@ -28,9 +28,15 @@ Petalume consists of an engine static library (`Petalume`) and a sandbox client 
 
 **窗口与输入**
 
-- 基于 GLFW 的窗口封装：OpenGL 3 上下文、VSync、原生窗口句柄、窗口事件回调
+- 基于 GLFW 的窗口封装：VSync、原生窗口句柄、窗口事件回调
 - 轮询式输入查询：键盘按键、鼠标按键、鼠标坐标
 - 平台无关键码常量 `PL_KEY_*` / `PL_MOUSE_BUTTON_*`，由 `Petalume.h` 统一导出
+
+**渲染**
+
+- `GraphicsContext` 图形上下文抽象接口，`OpenGLContext` 基于 GLFW + Glad 实现上下文初始化与缓冲交换
+- 启动时输出显卡厂商、渲染器与 OpenGL 版本信息
+- 基础绘制流程（VAO / VBO / EBO）与测试三角形
 
 **调试与基础设施**
 
@@ -68,6 +74,8 @@ Petalume/
 │   │   │   ├── Input.h             # 输入抽象接口
 │   │   │   ├── KeyCodes.h          # 键盘键码常量
 │   │   │   ├── MouseButtonCodes.h  # 鼠标键码常量
+│   │   │   ├── Renderer/
+│   │   │   │   └── GraphicsContext.h    # 图形上下文抽象接口
 │   │   │   ├── Events/             # 事件系统
 │   │   │   │   ├── Event.h              # Event / EventDispatcher / 事件类型与分类
 │   │   │   │   ├── ApplicationEvent.h   # 窗口与应用事件
@@ -77,6 +85,8 @@ Petalume/
 │   │   │       ├── ImGuiLayer.h/cpp     # ImGui 调试界面图层
 │   │   │       └── ImGuiBuild.cpp       # ImGui 的 OpenGL3 / GLFW 后端
 │   │   └── Platform/
+│   │       ├── OpenGL/
+│   │       │   └── OpenGLContext.h/cpp  # OpenGL 上下文实现
 │   │       └── Windows/
 │   │           ├── WindowsWindow.h/cpp  # GLFW 窗口实现
 │   │           └── WindowsInput.h/cpp   # GLFW 输入实现

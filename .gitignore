@@ -4,3 +4,6 @@
 /bin-int/
 /Petalume/vendor/Glad/bin/
 /Petalume/vendor/Glad/bin-int/
+
+#Runtime
+imgui.ini
