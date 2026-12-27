@@ -1,5 +1,8 @@
 #pragma once
 
+// 应用（Application）类：引擎的顶层对象，持有窗口、图层栈与主循环，是整个程序的驱动中心。
+// 客户端通过继承它并在子类构造函数里 PushLayer 来搭建自己的游戏。
+
 #include "Core.h"
 
 #include "Window.h"
@@ -8,6 +11,7 @@
 #include "Petalume/Events/ApplicationEvent.h"
 
 #include "Petalume/ImGui/ImGuiLayer.h"
+#include "Petalume/Renderer/Shader.h"
 
 namespace Petalume {
 
@@ -17,6 +21,7 @@ namespace Petalume {
 		Application();
 		virtual ~Application();
 
+		// 主循环：每帧更新图层、渲染 ImGui 并轮询窗口事件，直到 m_Running 变为 false
 		void Run();
 		void OnEvent(Event& e);
 
@@ -25,22 +30,25 @@ namespace Petalume {
 
 		inline Window& GetWindow() { return *m_Window; }
 
+		// 全局单例访问点，便于在任意位置拿到当前应用（构造时断言保证只有一个实例）
 		inline static Application& Get() { return *s_Instance; }
 
 	private:
 		bool OnWindowClose(WindowCloseEvent& e);
-		std::unique_ptr<Window> m_Window;
-		ImGuiLayer* m_ImGuiLayer;
-		bool m_Running = true;
+		std::unique_ptr<Window> m_Window;	// 独占所有权，随 Application 析构自动释放
+		ImGuiLayer* m_ImGuiLayer;			// 由 LayerStack 托管释放，这里只保留裸指针用于每帧 Begin/End
+		bool m_Running = true;				// 主循环开关，收到关闭事件后置为 false
 		LayerStack m_LayerStack;
 
+		// 临时的三角形示例资源（后续会被渲染管线取代）
 		unsigned int m_VertexArray, m_VertexBuffer, m_IndexBuffer;
-
+		std::unique_ptr<Shader> m_Shader;	// 测试三角形的着色器程序，随 Application 析构释放
 	private:
 		static Application* s_Instance;
 	};
 
 	// To be defined in CLIENT
+	// 由客户端实现，EntryPoint.h 中的 main 通过它拿到具体应用对象
 	Application* CreateApplication();
 
 }

@@ -1,5 +1,8 @@
 #pragma once
 
+// 键盘键码常量表：数值直接对应 GLFW 的键码，命名统一为 PL_ 前缀，避免与平台头冲突。
+// 引擎与客户端只使用这里的 PL_KEY_*，不直接依赖 GLFW 的 GLFW_KEY_*。
+
 //From glfw.h
 #define PL_KEY_SPACE              32
 #define PL_KEY_APOSTROPHE         39  /* ' */
