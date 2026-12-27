@@ -6,9 +6,9 @@ A lightweight C++ game engine built from scratch for learning engine architectur
 
 ## 简介
 
-Petalume 由引擎静态库（`Petalume`）和示例客户端（`Sandbox`）组成。目前已搭建出完整的应用骨架——应用与图层、事件系统、GLFW 窗口与输入、日志、OpenGL 渲染上下文，以及基于 OpenGL 3 的 ImGui 调试界面。仅支持 Windows，非商业用途。
+Petalume 由引擎静态库（`Petalume`）和示例客户端（`Sandbox`）组成。目前已搭建出完整的应用骨架——应用与图层、事件系统、GLFW 窗口与输入、日志、OpenGL 渲染上下文、渲染器抽象（缓冲与着色器），以及基于 OpenGL 的 ImGui 调试界面。仅支持 Windows。
 
-Petalume consists of an engine static library (`Petalume`) and a sandbox client (`Sandbox`). The core application skeleton is in place: application and layers, events, GLFW windowing and input, logging, an OpenGL rendering context, and an ImGui debug UI on top of an OpenGL 3 context. Windows only; personal learning project.
+Petalume consists of an engine static library (`Petalume`) and a sandbox client (`Sandbox`). The core application skeleton is in place: application and layers, events, GLFW windowing and input, logging, an OpenGL rendering context, a renderer abstraction (buffers and shaders), and an ImGui debug UI on top of OpenGL. Windows only.
 
 ## 已实现功能
 
@@ -34,15 +34,18 @@ Petalume consists of an engine static library (`Petalume`) and a sandbox client 
 
 **渲染**
 
+- `Renderer` / `RendererAPI`：渲染后端选择（当前为 OpenGL），缓冲通过工厂函数按后端创建
 - `GraphicsContext` 图形上下文抽象接口，`OpenGLContext` 基于 GLFW + Glad 实现上下文初始化与缓冲交换
 - 启动时输出显卡厂商、渲染器与 OpenGL 版本信息
-- 基础绘制流程（VAO / VBO / EBO）与测试三角形
+- `VertexBuffer` / `IndexBuffer` 抽象与 OpenGL 实现（VAO / VBO / EBO）
+- `Shader`：GLSL 顶点 / 片元着色器的编译、链接、绑定与错误日志
+- 测试三角形：顶点位置经顶点着色器写入裁剪空间，片元着色器按插值位置输出渐变颜色
 
 **调试与基础设施**
 
 - ImGui 调试界面层：支持 Docking 与多视口，Sandbox 内置示例窗口
 - spdlog 日志系统：核心 / 客户端双 logger（`PL_CORE_*` / `PL_*`）
-- 模块导出宏与断言宏（仅 Windows）
+- 平台相关宏与断言宏（仅 Windows）
 
 ## 技术栈
 
@@ -50,7 +53,7 @@ Petalume consists of an engine static library (`Petalume`) and a sandbox client 
 | ------- | --------------------------------- |
 | 语言 / 构建 | C++17、Premake5、Visual Studio 2022 |
 | 窗口 / 输入 | GLFW                              |
-| 图形      | OpenGL 3、Glad                     |
+| 图形      | OpenGL（GLSL 3.30）、Glad            |
 | 调试界面    | Dear ImGui                        |
 | 日志      | spdlog                            |
 | 数学      | glm                               |
@@ -75,7 +78,10 @@ Petalume/
 │   │   │   ├── KeyCodes.h          # 键盘键码常量
 │   │   │   ├── MouseButtonCodes.h  # 鼠标键码常量
 │   │   │   ├── Renderer/
-│   │   │   │   └── GraphicsContext.h    # 图形上下文抽象接口
+│   │   │   │   ├── Renderer.h/cpp        # 渲染器与 RendererAPI 选择
+│   │   │   │   ├── Buffer.h/cpp          # 顶点 / 索引缓冲抽象与工厂
+│   │   │   │   ├── Shader.h/cpp          # GLSL 着色器编译与链接
+│   │   │   │   └── GraphicsContext.h     # 图形上下文抽象接口
 │   │   │   ├── Events/             # 事件系统
 │   │   │   │   ├── Event.h              # Event / EventDispatcher / 事件类型与分类
 │   │   │   │   ├── ApplicationEvent.h   # 窗口与应用事件
@@ -86,7 +92,8 @@ Petalume/
 │   │   │       └── ImGuiBuild.cpp       # ImGui 的 OpenGL3 / GLFW 后端
 │   │   └── Platform/
 │   │       ├── OpenGL/
-│   │       │   └── OpenGLContext.h/cpp  # OpenGL 上下文实现
+│   │       │   ├── OpenGLContext.h/cpp  # OpenGL 上下文实现
+│   │       │   └── OpenGLBuffer.h/cpp   # VBO / EBO 的 OpenGL 实现
 │   │       └── Windows/
 │   │           ├── WindowsWindow.h/cpp  # GLFW 窗口实现
 │   │           └── WindowsInput.h/cpp   # GLFW 输入实现

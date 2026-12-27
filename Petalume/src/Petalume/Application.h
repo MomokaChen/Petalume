@@ -12,6 +12,7 @@
 
 #include "Petalume/ImGui/ImGuiLayer.h"
 #include "Petalume/Renderer/Shader.h"
+#include "Petalume/Renderer/Buffer.h"
 
 namespace Petalume {
 
@@ -40,9 +41,10 @@ namespace Petalume {
 		bool m_Running = true;				// 主循环开关，收到关闭事件后置为 false
 		LayerStack m_LayerStack;
 
-		// 临时的三角形示例资源（后续会被渲染管线取代）
-		unsigned int m_VertexArray, m_VertexBuffer, m_IndexBuffer;
-		std::unique_ptr<Shader> m_Shader;	// 测试三角形的着色器程序，随 Application 析构释放
+		unsigned int m_VertexArray;
+		std::unique_ptr<Shader> m_Shader;
+		std::unique_ptr<VertexBuffer> m_VertexBuffer;
+		std::unique_ptr<IndexBuffer> m_IndexBuffer;
 	private:
 		static Application* s_Instance;
 	};

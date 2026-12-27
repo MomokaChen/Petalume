@@ -13,8 +13,14 @@
     <Filter Include="src\Petalume\ImGui">
       <UniqueIdentifier>{43CA6050-2FAE-21A6-980E-1CF984110C28}</UniqueIdentifier>
     </Filter>
+    <Filter Include="src\Petalume\Renderer">
+      <UniqueIdentifier>{1F2E8DA3-8B9A-489E-548E-E0FBC0B96A06}</UniqueIdentifier>
+    </Filter>
     <Filter Include="src\Platform">
       <UniqueIdentifier>{21CA02E5-0D2D-9289-B6B2-CA3FA2F45D0C}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\Platform\OpenGL">
+      <UniqueIdentifier>{35A49437-A105-7245-2A73-B8F796D3A804}</UniqueIdentifier>
     </Filter>
     <Filter Include="src\Platform\Windows">
       <UniqueIdentifier>{5B054582-4794-CE4B-F0B2-E246DC20DFF1}</UniqueIdentifier>
@@ -87,8 +93,26 @@
     <ClInclude Include="src\Petalume\MouseButtonCodes.h">
       <Filter>src\Petalume</Filter>
     </ClInclude>
+    <ClInclude Include="src\Petalume\Renderer\Buffer.h">
+      <Filter>src\Petalume\Renderer</Filter>
+    </ClInclude>
+    <ClInclude Include="src\Petalume\Renderer\GraphicsContext.h">
+      <Filter>src\Petalume\Renderer</Filter>
+    </ClInclude>
+    <ClInclude Include="src\Petalume\Renderer\Renderer.h">
+      <Filter>src\Petalume\Renderer</Filter>
+    </ClInclude>
+    <ClInclude Include="src\Petalume\Renderer\Shader.h">
+      <Filter>src\Petalume\Renderer</Filter>
+    </ClInclude>
     <ClInclude Include="src\Petalume\Window.h">
       <Filter>src\Petalume</Filter>
+    </ClInclude>
+    <ClInclude Include="src\Platform\OpenGL\OpenGLBuffer.h">
+      <Filter>src\Platform\OpenGL</Filter>
+    </ClInclude>
+    <ClInclude Include="src\Platform\OpenGL\OpenGLContext.h">
+      <Filter>src\Platform\OpenGL</Filter>
     </ClInclude>
     <ClInclude Include="src\Platform\Windows\WindowsInput.h">
       <Filter>src\Platform\Windows</Filter>
@@ -1356,9 +1380,6 @@
     <ClInclude Include="vendor\glm\glm\vector_relational.hpp">
       <Filter>vendor\glm\glm</Filter>
     </ClInclude>
-    <ClInclude Include="src\Petalume\Renderer\GraphicsContext.h" />
-    <ClInclude Include="src\Platform\OpenGL\OpenGLContext.h" />
-    <ClInclude Include="src\Petalume\Renderer\Shader.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="src\Petalume\Application.cpp">
@@ -1379,6 +1400,21 @@
     <ClCompile Include="src\Petalume\Log.cpp">
       <Filter>src\Petalume</Filter>
     </ClCompile>
+    <ClCompile Include="src\Petalume\Renderer\Buffer.cpp">
+      <Filter>src\Petalume\Renderer</Filter>
+    </ClCompile>
+    <ClCompile Include="src\Petalume\Renderer\Renderer.cpp">
+      <Filter>src\Petalume\Renderer</Filter>
+    </ClCompile>
+    <ClCompile Include="src\Petalume\Renderer\Shader.cpp">
+      <Filter>src\Petalume\Renderer</Filter>
+    </ClCompile>
+    <ClCompile Include="src\Platform\OpenGL\OpenGLBuffer.cpp">
+      <Filter>src\Platform\OpenGL</Filter>
+    </ClCompile>
+    <ClCompile Include="src\Platform\OpenGL\OpenGLContext.cpp">
+      <Filter>src\Platform\OpenGL</Filter>
+    </ClCompile>
     <ClCompile Include="src\Platform\Windows\WindowsInput.cpp">
       <Filter>src\Platform\Windows</Filter>
     </ClCompile>
@@ -1388,7 +1424,5 @@
     <ClCompile Include="src\plpch.cpp">
       <Filter>src</Filter>
     </ClCompile>
-    <ClCompile Include="src\Platform\OpenGL\OpenGLContext.cpp" />
-    <ClCompile Include="src\Petalume\Renderer\Shader.cpp" />
   </ItemGroup>
 </Project>
