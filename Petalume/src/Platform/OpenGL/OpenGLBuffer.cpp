@@ -8,6 +8,7 @@ namespace Petalume {
 	// 所有 GL 对象都遵循 RAII：构造时创建，析构时删除，避免显存泄漏。
 	// 这里使用 glCreateBuffers（Direct State Access），创建时直接返回句柄，
 	// 不需要像旧接口那样先 glGenBuffers 再 glBindBuffer 才能操作。
+	
 	/////////////////////////////////////////////////////////////////////////////
 	// VertexBuffer /////////////////////////////////////////////////////////////
 	/////////////////////////////////////////////////////////////////////////////
@@ -38,8 +39,7 @@ namespace Petalume {
 	// IndexBuffer //////////////////////////////////////////////////////////////
 	/////////////////////////////////////////////////////////////////////////////
 
-	OpenGLIndexBuffer::OpenGLIndexBuffer(uint32_t* indices, uint32_t count)
-		: m_Count(count)
+	OpenGLIndexBuffer::OpenGLIndexBuffer(uint32_t* indices, uint32_t count) : m_Count(count)
 	{
 		glCreateBuffers(1, &m_RendererID);
 		glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, m_RendererID);

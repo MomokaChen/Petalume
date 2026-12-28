@@ -14,6 +14,27 @@ namespace Petalume {
 
 	Application* Application::s_Instance = nullptr;
 
+	static GLenum ShaderDataTypeToOpenGLBaseType(ShaderDataType type)
+	{
+		switch (type)
+		{
+		case Petalume::ShaderDataType::Float:    return GL_FLOAT;
+		case Petalume::ShaderDataType::Float2:   return GL_FLOAT;
+		case Petalume::ShaderDataType::Float3:   return GL_FLOAT;
+		case Petalume::ShaderDataType::Float4:   return GL_FLOAT;
+		case Petalume::ShaderDataType::Mat3:     return GL_FLOAT;
+		case Petalume::ShaderDataType::Mat4:     return GL_FLOAT;
+		case Petalume::ShaderDataType::Int:      return GL_INT;
+		case Petalume::ShaderDataType::Int2:     return GL_INT;
+		case Petalume::ShaderDataType::Int3:     return GL_INT;
+		case Petalume::ShaderDataType::Int4:     return GL_INT;
+		case Petalume::ShaderDataType::Bool:     return GL_BOOL;
+		}
+
+		PL_CORE_ASSERT(false, "Unknown ShaderDataType!");
+		return 0;
+	}
+
 	Application::Application()
 	{
 		// 断言保证全局只有一个 Application，否则 Get() 返回的实例会与预期不符
@@ -32,50 +53,80 @@ namespace Petalume {
 		glGenVertexArrays(1, &m_VertexArray);
 		glBindVertexArray(m_VertexArray);
 
-		float vertices[3 * 3] = {
-			-0.5f, -0.5f, 0.0f,
-			 0.5f, -0.5f, 0.0f,
-			 0.0f,  0.5f, 0.0f
+		// 每个顶点 7 个 float：前 3 个是位置 (x, y, z)，后 4 个是颜色 (r, g, b, a)
+		float vertices[3 * 7] = {
+			-0.5f, -0.5f, 0.0f, 0.8f, 0.2f, 0.8f, 1.0f,
+			 0.5f, -0.5f, 0.0f, 0.2f, 0.3f, 0.8f, 1.0f,
+			 0.0f,  0.5f, 0.0f, 0.8f, 0.8f, 0.2f, 1.0f
 		};
 
 		m_VertexBuffer.reset(VertexBuffer::Create(vertices, sizeof(vertices)));
 
-		// 顶点属性 0：vec3 位置，紧密排列无间隔
-		glEnableVertexAttribArray(0);
-		glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(float), nullptr);
+		{
+			// 描述顶点数据的切分方式：布局中元素的声明顺序必须与着色器里的 location 顺序一致
+			// （a_Position 对应 location 0，a_Color 对应 location 1）
+			BufferLayout layout = {
+				{ ShaderDataType::Float3, "a_Position" },
+				{ ShaderDataType::Float4, "a_Color" }
+			};
+
+			// 布局保存在 VBO 中，之后可随时通过 GetLayout 取出
+			m_VertexBuffer->SetLayout(layout);
+		}
+
+		// 遍历布局中的每个属性，统一调用 glVertexAttribPointer：
+		// 下标依次作为 location，偏移和步长全部来自布局自动计算的结果
+		uint32_t index = 0;
+		const auto& layout = m_VertexBuffer->GetLayout();
+		for (const auto& element : layout)
+		{
+			// 开启读取当前 VBO 的一个属性槽位，否则着色器里的这个输入永远是默认值
+			glEnableVertexAttribArray(index);
+			glVertexAttribPointer(index,
+				element.GetComponentCount(),	// 分量数，如 vec3 -> 3、vec4 -> 4
+				ShaderDataTypeToOpenGLBaseType(element.Type),
+				element.Normalized ? GL_TRUE : GL_FALSE,
+				layout.GetStride(),				// 相邻两个顶点之间的字节间距
+				(const void*)element.Offset);	// 用指针形式传入属性在单个顶点内的字节偏移
+			index++;
+		}
 
 		uint32_t indices[3] = { 0, 1, 2 };
 		m_IndexBuffer.reset(IndexBuffer::Create(indices, sizeof(indices) / sizeof(uint32_t)));
 
 		// 用原始字符串 R"(...)" 写 GLSL，省去手动转义换行和引号
-		// 顶点着色器：属性 0 对应上面 glVertexAttribPointer 的 index 0，
-		// 直接把模型坐标写进裁剪空间；v_Position 交给片元着色器并在光栅化时插值
+		// 顶点着色器：location 与上方顶点属性下标一一对应，
+		// 位置经 gl_Position 写入裁剪空间，颜色通过 v_Color 交给光栅化阶段插值
 		std::string vertexSrc = R"(
 			#version 330 core
 			
 			layout(location = 0) in vec3 a_Position;
+			layout(location = 1) in vec4 a_Color;
 
 			out vec3 v_Position;
+			out vec4 v_Color;
 
 			void main()
 			{
 				v_Position = a_Position;
+				v_Color = a_Color;
 				gl_Position = vec4(a_Position, 1.0);	
 			}
 		)";
 
-		// 片元着色器：把插值后的顶点位置从 [-1, 1] 映射到 [0, 1] 作为 RGB，
-		// 所以三角形的三个角会呈现不同颜色，用来确认插值确实生效
+		// 片元着色器：输出插值后的顶点颜色，三角形内部会呈现三个顶点颜色的平滑过渡
 		std::string fragmentSrc = R"(
 			#version 330 core
 			
 			layout(location = 0) out vec4 color;
 
 			in vec3 v_Position;
+			in vec4 v_Color;
 
 			void main()
 			{
 				color = vec4(v_Position * 0.5 + 0.5, 1.0);
+				color = v_Color;
 			}
 		)";
 

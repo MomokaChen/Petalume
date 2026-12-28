@@ -14,10 +14,14 @@ namespace Petalume {
 		OpenGLVertexBuffer(float* vertices, uint32_t size);
 		virtual ~OpenGLVertexBuffer();
 
-		virtual void Bind() const;
-		virtual void Unbind() const;
+		virtual void Bind() const override;
+		virtual void Unbind() const override;
+
+		virtual const BufferLayout& GetLayout() const override { return m_Layout; }
+		virtual void SetLayout(const BufferLayout& layout) override { m_Layout = layout; }
 	private:
 		uint32_t m_RendererID;
+		BufferLayout m_Layout;	// 顶点布局，由上层 SetLayout 设置，配置顶点属性时再取出来
 	};
 
 	// 索引缓冲的 OpenGL 实现，额外记录索引数量供绘制时使用
