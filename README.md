@@ -6,9 +6,9 @@ A lightweight C++ game engine built from scratch for learning engine architectur
 
 ## 简介
 
-Petalume 由引擎静态库（`Petalume`）和示例客户端（`Sandbox`）组成。目前已搭建出完整的应用骨架——应用与图层、事件系统、GLFW 窗口与输入、日志、OpenGL 渲染上下文、渲染器抽象（缓冲、顶点布局与着色器），以及基于 OpenGL 的 ImGui 调试界面。仅支持 Windows。
+Petalume 由引擎静态库（`Petalume`）和示例客户端（`Sandbox`）组成。目前已搭建出完整的应用骨架——应用与图层、事件系统、GLFW 窗口与输入、日志、OpenGL 渲染上下文、渲染器抽象（缓冲、顶点布局、顶点数组与着色器），以及基于 OpenGL 的 ImGui 调试界面。仅支持 Windows。
 
-Petalume consists of an engine static library (`Petalume`) and a sandbox client (`Sandbox`). The core application skeleton is in place: application and layers, events, GLFW windowing and input, logging, an OpenGL rendering context, a renderer abstraction (buffers, vertex layouts and shaders), and an ImGui debug UI on top of OpenGL. Windows only.
+Petalume consists of an engine static library (`Petalume`) and a sandbox client (`Sandbox`). The core application skeleton is in place: application and layers, events, GLFW windowing and input, logging, an OpenGL rendering context, a renderer abstraction (buffers, vertex layouts, vertex arrays and shaders), and an ImGui debug UI on top of OpenGL. Windows only.
 
 ## 已实现功能
 
@@ -37,10 +37,11 @@ Petalume consists of an engine static library (`Petalume`) and a sandbox client 
 - `Renderer` / `RendererAPI`：渲染后端选择（当前为 OpenGL），缓冲通过工厂函数按后端创建
 - `GraphicsContext` 图形上下文抽象接口，`OpenGLContext` 基于 GLFW + Glad 实现上下文初始化与缓冲交换
 - 启动时输出显卡厂商、渲染器与 OpenGL 版本信息
-- `VertexBuffer` / `IndexBuffer` 抽象与 OpenGL 实现（VAO / VBO / EBO）
-- 顶点缓冲布局：`ShaderDataType`、`BufferElement`、`BufferLayout` 描述顶点属性的类型、分量数、字节偏移与步长，按布局自动配置顶点属性
-- `Shader`：GLSL 顶点 / 片元着色器的编译、链接、绑定与错误日志
-- 测试三角形：顶点包含位置与颜色，顶点着色器传递属性，片元着色器输出插值后的顶点颜色
+- `VertexBuffer` / `IndexBuffer` 抽象与 OpenGL 实现（VBO / EBO）
+- `VertexArray` 抽象与 OpenGL 实现（VAO）：把顶点缓冲、布局与索引缓冲打包，`AddVertexBuffer` 自动完成顶点属性配置
+- 顶点缓冲布局：`ShaderDataType`、`BufferElement`、`BufferLayout` 描述顶点属性的类型、分量数、字节偏移与步长
+- `Shader`：GLSL 顶点 / 片元着色器的编译、链接、绑定与错误日志，支持多套着色器程序
+- 测试图形：渐变三角形与蓝色正方形分别使用独立的 VAO 与着色器，主循环依次绘制
 
 **调试与基础设施**
 
@@ -81,6 +82,7 @@ Petalume/
 │   │   │   ├── Renderer/
 │   │   │   │   ├── Renderer.h/cpp        # 渲染器与 RendererAPI 选择
 │   │   │   │   ├── Buffer.h/cpp          # 顶点 / 索引缓冲抽象、顶点布局与工厂
+│   │   │   │   ├── VertexArray.h/cpp     # 顶点数组抽象与工厂
 │   │   │   │   ├── Shader.h/cpp          # GLSL 着色器编译与链接
 │   │   │   │   └── GraphicsContext.h     # 图形上下文抽象接口
 │   │   │   ├── Events/             # 事件系统
@@ -93,8 +95,9 @@ Petalume/
 │   │   │       └── ImGuiBuild.cpp       # ImGui 的 OpenGL3 / GLFW 后端
 │   │   └── Platform/
 │   │       ├── OpenGL/
-│   │       │   ├── OpenGLContext.h/cpp  # OpenGL 上下文实现
-│   │       │   └── OpenGLBuffer.h/cpp   # VBO / EBO 的 OpenGL 实现
+│   │       │   ├── OpenGLContext.h/cpp    # OpenGL 上下文实现
+│   │       │   ├── OpenGLBuffer.h/cpp     # VBO / EBO 的 OpenGL 实现
+│   │       │   └── OpenGLVertexArray.h/cpp # VAO 的 OpenGL 实现与属性配置
 │   │       └── Windows/
 │   │           ├── WindowsWindow.h/cpp  # GLFW 窗口实现
 │   │           └── WindowsInput.h/cpp   # GLFW 输入实现

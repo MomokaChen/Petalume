@@ -14,27 +14,6 @@ namespace Petalume {
 
 	Application* Application::s_Instance = nullptr;
 
-	static GLenum ShaderDataTypeToOpenGLBaseType(ShaderDataType type)
-	{
-		switch (type)
-		{
-		case Petalume::ShaderDataType::Float:    return GL_FLOAT;
-		case Petalume::ShaderDataType::Float2:   return GL_FLOAT;
-		case Petalume::ShaderDataType::Float3:   return GL_FLOAT;
-		case Petalume::ShaderDataType::Float4:   return GL_FLOAT;
-		case Petalume::ShaderDataType::Mat3:     return GL_FLOAT;
-		case Petalume::ShaderDataType::Mat4:     return GL_FLOAT;
-		case Petalume::ShaderDataType::Int:      return GL_INT;
-		case Petalume::ShaderDataType::Int2:     return GL_INT;
-		case Petalume::ShaderDataType::Int3:     return GL_INT;
-		case Petalume::ShaderDataType::Int4:     return GL_INT;
-		case Petalume::ShaderDataType::Bool:     return GL_BOOL;
-		}
-
-		PL_CORE_ASSERT(false, "Unknown ShaderDataType!");
-		return 0;
-	}
-
 	Application::Application()
 	{
 		// 断言保证全局只有一个 Application，否则 Get() 返回的实例会与预期不符
@@ -49,9 +28,8 @@ namespace Petalume {
 		m_ImGuiLayer = new ImGuiLayer();
 		PushOverlay(m_ImGuiLayer);
 
-		// 以下为测试用的三角形：创建 VAO/VBO/EBO 并写入顶点与索引数据，暂时直接写在构造函数里
-		glGenVertexArrays(1, &m_VertexArray);
-		glBindVertexArray(m_VertexArray);
+		// 三角形：通过 VertexArray 抽象管理 VAO；VAO 负责把顶点缓冲和索引缓冲打包在一起
+		m_VertexArray.reset(VertexArray::Create());
 
 		// 每个顶点 7 个 float：前 3 个是位置 (x, y, z)，后 4 个是颜色 (r, g, b, a)
 		float vertices[3 * 7] = {
@@ -60,39 +38,46 @@ namespace Petalume {
 			 0.0f,  0.5f, 0.0f, 0.8f, 0.8f, 0.2f, 1.0f
 		};
 
-		m_VertexBuffer.reset(VertexBuffer::Create(vertices, sizeof(vertices)));
+		// 创建 VBO 并设置布局；AddVertexBuffer 会读取该布局生成顶点属性配置
+		std::shared_ptr<VertexBuffer> vertexBuffer;
+		vertexBuffer.reset(VertexBuffer::Create(vertices, sizeof(vertices)));
+		BufferLayout layout = {
+			{ ShaderDataType::Float3, "a_Position" },
+			{ ShaderDataType::Float4, "a_Color" }
+		};
+		vertexBuffer->SetLayout(layout);
+		m_VertexArray->AddVertexBuffer(vertexBuffer);
 
-		{
-			// 描述顶点数据的切分方式：布局中元素的声明顺序必须与着色器里的 location 顺序一致
-			// （a_Position 对应 location 0，a_Color 对应 location 1）
-			BufferLayout layout = {
-				{ ShaderDataType::Float3, "a_Position" },
-				{ ShaderDataType::Float4, "a_Color" }
-			};
-
-			// 布局保存在 VBO 中，之后可随时通过 GetLayout 取出
-			m_VertexBuffer->SetLayout(layout);
-		}
-
-		// 遍历布局中的每个属性，统一调用 glVertexAttribPointer：
-		// 下标依次作为 location，偏移和步长全部来自布局自动计算的结果
-		uint32_t index = 0;
-		const auto& layout = m_VertexBuffer->GetLayout();
-		for (const auto& element : layout)
-		{
-			// 开启读取当前 VBO 的一个属性槽位，否则着色器里的这个输入永远是默认值
-			glEnableVertexAttribArray(index);
-			glVertexAttribPointer(index,
-				element.GetComponentCount(),	// 分量数，如 vec3 -> 3、vec4 -> 4
-				ShaderDataTypeToOpenGLBaseType(element.Type),
-				element.Normalized ? GL_TRUE : GL_FALSE,
-				layout.GetStride(),				// 相邻两个顶点之间的字节间距
-				(const void*)element.Offset);	// 用指针形式传入属性在单个顶点内的字节偏移
-			index++;
-		}
-
+		// 创建 EBO 并交给 VAO 托管，绘制时通过 GetIndexBuffer()->GetCount() 取索引数量
 		uint32_t indices[3] = { 0, 1, 2 };
-		m_IndexBuffer.reset(IndexBuffer::Create(indices, sizeof(indices) / sizeof(uint32_t)));
+		std::shared_ptr<IndexBuffer> indexBuffer;
+		indexBuffer.reset(IndexBuffer::Create(indices, sizeof(indices) / sizeof(uint32_t)));
+		m_VertexArray->SetIndexBuffer(indexBuffer);
+
+		// 蓝色正方形：第二个 VAO，只有位置属性（无颜色），配纯色片元着色器
+		m_SquareVA.reset(VertexArray::Create());
+
+		// 四个顶点按左上→右上→右下→左下的顺序排列
+		float squareVertices[3 * 4] = {
+			-0.75f, -0.75f, 0.0f,
+			 0.75f, -0.75f, 0.0f,
+			 0.75f,  0.75f, 0.0f,
+			-0.75f,  0.75f, 0.0f
+		};
+
+		std::shared_ptr<VertexBuffer> squareVB;
+		squareVB.reset(VertexBuffer::Create(squareVertices, sizeof(squareVertices)));
+		// 只有位置属性，着色器里只需 a_Position 一个 location
+		squareVB->SetLayout({
+			{ ShaderDataType::Float3, "a_Position" }
+			});
+		m_SquareVA->AddVertexBuffer(squareVB);
+
+		// 6 个索引 = 两个三角形拼成一个正方形：0-1-2 和 2-3-0
+		uint32_t squareIndices[6] = { 0, 1, 2, 2, 3, 0 };
+		std::shared_ptr<IndexBuffer> squareIB;
+		squareIB.reset(IndexBuffer::Create(squareIndices, sizeof(squareIndices) / sizeof(uint32_t)));
+		m_SquareVA->SetIndexBuffer(squareIB);
 
 		// 用原始字符串 R"(...)" 写 GLSL，省去手动转义换行和引号
 		// 顶点着色器：location 与上方顶点属性下标一一对应，
@@ -130,8 +115,38 @@ namespace Petalume {
 			}
 		)";
 
-		// 编译并链接两个着色器，生成 GPU 程序；用 unique_ptr 管理，析构时释放 GL 资源
+		// 编译并链接两个着色器，生成 GPU 程序；用 shared_ptr 管理，析构时释放 GL 资源
 		m_Shader.reset(new Shader(vertexSrc, fragmentSrc));
+
+		// 蓝色正方形的着色器：顶点着色器只接收位置，片元着色器直接输出固定蓝色
+		std::string blueShaderVertexSrc = R"(
+			#version 330 core
+			
+			layout(location = 0) in vec3 a_Position;
+
+			out vec3 v_Position;
+
+			void main()
+			{
+				v_Position = a_Position;
+				gl_Position = vec4(a_Position, 1.0);	
+			}
+		)";
+
+		std::string blueShaderFragmentSrc = R"(
+			#version 330 core
+			
+			layout(location = 0) out vec4 color;
+
+			in vec3 v_Position;
+
+			void main()
+			{
+				color = vec4(0.2, 0.3, 0.8, 1.0);
+			}
+		)";
+
+		m_BlueShader.reset(new Shader(blueShaderVertexSrc, blueShaderFragmentSrc));
 
 	}
 
@@ -175,11 +190,16 @@ namespace Petalume {
 			glClearColor(0.1f, 0.1f, 0.1f, 1);
 			glClear(GL_COLOR_BUFFER_BIT);
 
+			m_BlueShader->Bind();
+			m_SquareVA->Bind();
+			// 先画蓝色正方形，之后画的三角形覆盖在它上面
+			glDrawElements(GL_TRIANGLES, m_SquareVA->GetIndexBuffer()->GetCount(), GL_UNSIGNED_INT, nullptr);
+
 			// 绘制前必须绑定着色器程序，glDrawElements 才会使用它处理顶点和像素
 			m_Shader->Bind();
 			// 临时示例：每帧重绘测试三角形
-			glBindVertexArray(m_VertexArray);
-			glDrawElements(GL_TRIANGLES, m_IndexBuffer->GetCount(), GL_UNSIGNED_INT, nullptr);
+			m_VertexArray->Bind();
+			glDrawElements(GL_TRIANGLES, m_VertexArray->GetIndexBuffer()->GetCount(), GL_UNSIGNED_INT, nullptr);
 
 			for (Layer* layer : m_LayerStack)
 				layer->OnUpdate();
