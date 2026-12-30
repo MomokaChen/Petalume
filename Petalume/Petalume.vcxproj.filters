@@ -1382,6 +1382,9 @@
     </ClInclude>
     <ClInclude Include="src\Platform\OpenGL\OpenGLVertexArray.h" />
     <ClInclude Include="src\Petalume\Renderer\VertexArray.h" />
+    <ClInclude Include="src\Petalume\Renderer\RendererAPI.h" />
+    <ClInclude Include="src\Petalume\Renderer\RenderCommand.h" />
+    <ClInclude Include="src\Platform\OpenGL\OpenGLRendererAPI.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="src\Petalume\Application.cpp">
@@ -1428,5 +1431,8 @@
     </ClCompile>
     <ClCompile Include="src\Platform\OpenGL\OpenGLVertexArray.cpp" />
     <ClCompile Include="src\Petalume\Renderer\VertexArray.cpp" />
+    <ClCompile Include="src\Petalume\Renderer\RendererAPI.cpp" />
+    <ClCompile Include="src\Petalume\Renderer\RenderCommand.cpp" />
+    <ClCompile Include="src\Platform\OpenGL\OpenGLRendererAPI.cpp" />
   </ItemGroup>
 </Project>

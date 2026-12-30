@@ -3,7 +3,7 @@
 
 #include "Petalume/Log.h"
 
-#include <glad/glad.h>
+#include "Petalume/Renderer/Renderer.h"
 
 #include "Input.h"
 
@@ -187,19 +187,18 @@ namespace Petalume {
 	{
 		while (m_Running)
 		{
-			glClearColor(0.1f, 0.1f, 0.1f, 1);
-			glClear(GL_COLOR_BUFFER_BIT);
+			RenderCommand::SetClearColor({ 0.1f, 0.1f, 0.1f, 1 });
+			RenderCommand::Clear();
+
+			Renderer::BeginScene();
 
 			m_BlueShader->Bind();
-			m_SquareVA->Bind();
-			// 先画蓝色正方形，之后画的三角形覆盖在它上面
-			glDrawElements(GL_TRIANGLES, m_SquareVA->GetIndexBuffer()->GetCount(), GL_UNSIGNED_INT, nullptr);
+			Renderer::Submit(m_SquareVA);
 
-			// 绘制前必须绑定着色器程序，glDrawElements 才会使用它处理顶点和像素
 			m_Shader->Bind();
-			// 临时示例：每帧重绘测试三角形
-			m_VertexArray->Bind();
-			glDrawElements(GL_TRIANGLES, m_VertexArray->GetIndexBuffer()->GetCount(), GL_UNSIGNED_INT, nullptr);
+			Renderer::Submit(m_VertexArray);
+
+			Renderer::EndScene();
 
 			for (Layer* layer : m_LayerStack)
 				layer->OnUpdate();
