@@ -5,6 +5,8 @@
 
 #include <glad/glad.h>
 
+#include <glm/gtc/type_ptr.hpp>
+
 namespace Petalume {
 	Shader::Shader(const std::string& vertexSrc, const std::string& fragmentSrc) {
 		// 创建空的顶点着色器对象，此时还没关联任何代码
@@ -121,5 +123,14 @@ namespace Petalume {
 	{
 		// 0 表示解绑当前 program，回到"无程序"状态
 		glUseProgram(0);
+	}
+
+	void Shader::UploadUniformMat4(const std::string& name, const glm::mat4& matrix)
+	{
+		// 按名字查找 uniform 位置；找不到会返回 -1，上传会被静默忽略
+		GLint location = glGetUniformLocation(m_RendererID, name.c_str());
+		// 参数依次为：位置、矩阵个数、是否转置、数据指针；
+		// GL_FALSE 表示不转置（列主序），glm 默认就是列主序，所以直接传数据指针即可
+		glUniformMatrix4fv(location, 1, GL_FALSE, glm::value_ptr(matrix));
 	}
 }

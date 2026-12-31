@@ -15,6 +15,8 @@
 #include "Petalume/Renderer/Buffer.h"
 #include "Petalume/Renderer/VertexArray.h"
 
+#include "Petalume/Renderer/OrthographicCamera.h"
+
 namespace Petalume {
 
 	class PETALUME_API Application
@@ -47,6 +49,8 @@ namespace Petalume {
 
 		std::shared_ptr<Shader> m_BlueShader;	// 蓝色正方形使用的纯色着色器
 		std::shared_ptr<VertexArray> m_SquareVA;	// 蓝色正方形的 VAO
+
+		OrthographicCamera m_Camera;	// 正交相机：每帧通过 Renderer::BeginScene 提供 ViewProjection 矩阵
 	private:
 		static Application* s_Instance;
 	};

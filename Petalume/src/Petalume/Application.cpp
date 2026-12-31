@@ -15,6 +15,8 @@ namespace Petalume {
 	Application* Application::s_Instance = nullptr;
 
 	Application::Application()
+		// 相机的可视矩形：宽 3.2、高 1.8（16:9），原点在屏幕中心
+		: m_Camera(-1.6f, 1.6f, -0.9f, 0.9f)
 	{
 		// 断言保证全局只有一个 Application，否则 Get() 返回的实例会与预期不符
 		PL_CORE_ASSERT(!s_Instance, "Application already exists!");
@@ -81,12 +83,15 @@ namespace Petalume {
 
 		// 用原始字符串 R"(...)" 写 GLSL，省去手动转义换行和引号
 		// 顶点着色器：location 与上方顶点属性下标一一对应，
-		// 位置经 gl_Position 写入裁剪空间，颜色通过 v_Color 交给光栅化阶段插值
+		// u_ViewProjection 是每帧由 Renderer::Submit 上传的相机矩阵，
+		// 位置先被它变换再写入 gl_Position，颜色通过 v_Color 交给光栅化阶段插值
 		std::string vertexSrc = R"(
 			#version 330 core
 			
 			layout(location = 0) in vec3 a_Position;
 			layout(location = 1) in vec4 a_Color;
+
+			uniform mat4 u_ViewProjection;
 
 			out vec3 v_Position;
 			out vec4 v_Color;
@@ -95,7 +100,7 @@ namespace Petalume {
 			{
 				v_Position = a_Position;
 				v_Color = a_Color;
-				gl_Position = vec4(a_Position, 1.0);	
+				gl_Position = u_ViewProjection * vec4(a_Position, 1.0);	
 			}
 		)";
 
@@ -118,18 +123,21 @@ namespace Petalume {
 		// 编译并链接两个着色器，生成 GPU 程序；用 shared_ptr 管理，析构时释放 GL 资源
 		m_Shader.reset(new Shader(vertexSrc, fragmentSrc));
 
-		// 蓝色正方形的着色器：顶点着色器只接收位置，片元着色器直接输出固定蓝色
+		// 蓝色正方形的着色器：顶点着色器只接收位置（同样经 u_ViewProjection 变换），
+		// 片元着色器直接输出固定蓝色
 		std::string blueShaderVertexSrc = R"(
 			#version 330 core
 			
 			layout(location = 0) in vec3 a_Position;
+
+			uniform mat4 u_ViewProjection;
 
 			out vec3 v_Position;
 
 			void main()
 			{
 				v_Position = a_Position;
-				gl_Position = vec4(a_Position, 1.0);	
+				gl_Position = u_ViewProjection * vec4(a_Position, 1.0);		
 			}
 		)";
 
@@ -190,13 +198,17 @@ namespace Petalume {
 			RenderCommand::SetClearColor({ 0.1f, 0.1f, 0.1f, 1 });
 			RenderCommand::Clear();
 
-			Renderer::BeginScene();
+			// 演示相机变换：把相机移到 (0.5, 0.5) 并旋转 45°，
+			// 相当于整个场景反向平移并旋转；实际项目里由相机控制器在图层更新时驱动
+			m_Camera.SetPosition({ 0.5f, 0.5f, 0.0f });
+			m_Camera.SetRotation(45.0f);
 
-			m_BlueShader->Bind();
-			Renderer::Submit(m_SquareVA);
+			// 开始场景：缓存当前相机的 ViewProjection 矩阵，供本帧所有 Submit 使用
+			Renderer::BeginScene(m_Camera);
 
-			m_Shader->Bind();
-			Renderer::Submit(m_VertexArray);
+			// Submit 内部依次完成：绑定着色器 → 上传 u_ViewProjection → 绑定 VAO → 绘制
+			Renderer::Submit(m_BlueShader, m_SquareVA);
+			Renderer::Submit(m_Shader, m_VertexArray);
 
 			Renderer::EndScene();
 

@@ -169,6 +169,7 @@
     <ClInclude Include="src\Petalume\MouseButtonCodes.h" />
     <ClInclude Include="src\Petalume\Renderer\Buffer.h" />
     <ClInclude Include="src\Petalume\Renderer\GraphicsContext.h" />
+    <ClInclude Include="src\Petalume\Renderer\OrthographicCamera.h" />
     <ClInclude Include="src\Petalume\Renderer\RenderCommand.h" />
     <ClInclude Include="src\Petalume\Renderer\Renderer.h" />
     <ClInclude Include="src\Petalume\Renderer\RendererAPI.h" />
@@ -610,6 +611,7 @@
     <ClCompile Include="src\Petalume\LayerStack.cpp" />
     <ClCompile Include="src\Petalume\Log.cpp" />
     <ClCompile Include="src\Petalume\Renderer\Buffer.cpp" />
+    <ClCompile Include="src\Petalume\Renderer\OrthographicCamera.cpp" />
     <ClCompile Include="src\Petalume\Renderer\RenderCommand.cpp" />
     <ClCompile Include="src\Petalume\Renderer\Renderer.cpp" />
     <ClCompile Include="src\Petalume\Renderer\RendererAPI.cpp" />
